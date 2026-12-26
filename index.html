@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive display of Lahore NDVI and vegetation classification rasters."
+    />
+    <title>Lahore NDVI Viewer</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="site-header">
+        <div>
+          <p class="eyebrow">Earth Observation Dashboard</p>
+          <h1>Lahore Vegetation Analysis</h1>
+          <p class="subtitle">
+            NDVI and vegetation classification derived from Google Earth Engine
+          </p>
+        </div>
+        <div class="status-pill" id="status-pill" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="status-text">Loading raster...</span>
+        </div>
+      </header>
+
+      <section class="dashboard">
+        <aside class="sidebar">
+          <div class="panel">
+            <h2>Raster layer</h2>
+            <div class="layer-options" role="radiogroup" aria-label="Raster layer">
+              <button
+                class="layer-button active"
+                type="button"
+                data-layer="ndvi"
+                role="radio"
+                aria-checked="true"
+              >
+                <span class="layer-icon ndvi-icon"></span>
+                <span>
+                  <strong>Continuous NDVI</strong>
+                  <small>Vegetation intensity (-1 to 1)</small>
+                </span>
+              </button>
+              <button
+                class="layer-button"
+                type="button"
+                data-layer="classes"
+                role="radio"
+                aria-checked="false"
+              >
+                <span class="layer-icon class-icon"></span>
+                <span>
+                  <strong>Vegetation classes</strong>
+                  <small>Four interpreted categories</small>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel legend-panel">
+            <h2 id="legend-title">NDVI legend</h2>
+            <div id="legend" class="legend"></div>
+          </div>
+
+          <div class="panel">
+            <h2>Spatial interpretation</h2>
+            <p id="interpretation" class="interpretation"></p>
+          </div>
+
+          <div class="panel metadata">
+            <h2>Raster details</h2>
+            <dl>
+              <div>
+                <dt>Study area</dt>
+                <dd>Lahore district</dd>
+              </div>
+              <div>
+                <dt>Projection</dt>
+                <dd>WGS 84 / UTM zone 43N</dd>
+              </div>
+              <div>
+                <dt>Resolution</dt>
+                <dd>10 m</dd>
+              </div>
+              <div>
+                <dt>Dimensions</dt>
+                <dd>6079 × 5419 pixels</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+        <section class="map-panel" aria-label="Lahore NDVI map">
+          <div id="map"></div>
+          <div class="map-badge">
+            <span id="map-badge-title">Continuous NDVI</span>
+            <small id="map-badge-subtitle">Higher values indicate denser vegetation</small>
+          </div>
+          <div id="loading-overlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p id="loading-text">Reading GeoTIFF...</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
